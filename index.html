@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ── HEADER ─────────────────────────────────────────────── -->
+    <header class="top-bar">
+      <div class="top-bar__left">
+        <span id="greeting" class="greeting"></span>
+        <span id="datetime" class="datetime"></span>
+      </div>
+      <div class="top-bar__right">
+        <button id="btn-name" class="icon-btn" title="Set your name">✏️</button>
+        <button id="btn-theme" class="icon-btn" title="Toggle dark mode">🌙</button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+
+      <!-- ── FOCUS TIMER ───────────────────────────────────────── -->
+      <section class="card" id="timer-card">
+        <h2 class="card__title">Focus Timer</h2>
+        <div class="timer__display" id="timer-display">25:00</div>
+        <div class="timer__controls">
+          <button id="btn-start" class="btn btn--primary">Start</button>
+          <button id="btn-stop"  class="btn btn--secondary" disabled>Stop</button>
+          <button id="btn-reset" class="btn btn--ghost">Reset</button>
+        </div>
+        <div class="timer__settings">
+          <label for="timer-duration">Duration (min):</label>
+          <input id="timer-duration" type="number" min="1" max="120" value="25" />
+          <button id="btn-set-timer" class="btn btn--ghost btn--sm">Set</button>
+        </div>
+      </section>
+
+      <!-- ── TO-DO LIST ─────────────────────────────────────────── -->
+      <section class="card" id="todo-card">
+        <h2 class="card__title">To-Do List</h2>
+        <form id="todo-form" class="todo__form">
+          <input
+            id="todo-input"
+            type="text"
+            placeholder="Add a new task…"
+            autocomplete="off"
+            maxlength="120"
+          />
+          <button type="submit" class="btn btn--primary">Add</button>
+        </form>
+        <ul id="todo-list" class="todo__list"></ul>
+        <p id="todo-empty" class="todo__empty">No tasks yet. Add one above!</p>
+      </section>
+
+      <!-- ── QUICK LINKS ─────────────────────────────────────────── -->
+      <section class="card" id="links-card">
+        <h2 class="card__title">Quick Links</h2>
+        <div id="links-grid" class="links__grid"></div>
+        <form id="links-form" class="links__form">
+          <input id="link-label" type="text"  placeholder="Label"      maxlength="30" />
+          <input id="link-url"   type="url"   placeholder="https://…"  />
+          <button type="submit" class="btn btn--primary">Add Link</button>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- ── MODALS ──────────────────────────────────────────────── -->
+
+    <!-- Edit task modal -->
+    <div id="modal-edit" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-edit-title" hidden>
+      <div class="modal__box">
+        <h3 id="modal-edit-title">Edit Task</h3>
+        <input id="modal-edit-input" type="text" maxlength="120" />
+        <div class="modal__actions">
+          <button id="modal-edit-save" class="btn btn--primary">Save</button>
+          <button id="modal-edit-cancel" class="btn btn--ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Set name modal -->
+    <div id="modal-name" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-name-title" hidden>
+      <div class="modal__box">
+        <h3 id="modal-name-title">What's your name?</h3>
+        <input id="modal-name-input" type="text" placeholder="Your name" maxlength="40" />
+        <div class="modal__actions">
+          <button id="modal-name-save" class="btn btn--primary">Save</button>
+          <button id="modal-name-cancel" class="btn btn--ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-backdrop" class="modal__backdrop" hidden></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
